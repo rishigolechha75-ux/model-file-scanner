@@ -1,0 +1,11 @@
+.venv/
+.venv-others/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+data/
+build/
+NOTES.local.md
+.DS_Store

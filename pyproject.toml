@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-file-scanner"
+version = "0.1.0"
+description = "Shows what loading an AI model file would do, without loading it"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Rishi Golechha" }]
+dependencies = []
+
+[project.scripts]
+mfs = "mfs.cli:main"
+
+[tool.setuptools]
+packages = ["mfs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+exclude = [".venv", ".venv-others"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
