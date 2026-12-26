@@ -157,9 +157,14 @@ class Machine:
         if isinstance(obj, Call):
             obj.state = state
             if self.after_build:
+                here = self.f.tell()
                 replacement = self.after_build(self, obj)
                 if replacement is not None:
                     self.stack[-1] = replacement
+                    # Raw data was skipped. joblib closes the frame before it.
+                    if self.frame_end != here and self.at < self.frame_end:
+                        self.t.crosses_frame = True
+                    self.at = self.f.tell()
 
     def add_pairs(self, obj, flat: list) -> None:
         pairs = list(zip(flat[::2], flat[1::2], strict=False))
@@ -229,16 +234,34 @@ def constant(code: bytes, make) -> None:
     OPS[code] = lambda m: m.push(make(m))
 
 
+def _digits(s: bytes, base: int = 10) -> int:
+    return int(s.split(b"\0")[0], base)  # like C, Python stops at a zero byte
+
+
 def _int_line(m: Machine):
+    """A number Python might accept and we cannot read must not end the trace."""
     s = m.line()
     if s in (b"00", b"01"):
         return s == b"01"
-    return int(s, 0)
+    try:
+        return _digits(s, 0)
+    except ValueError:
+        return Unknown()
 
 
-def _long_line(m: Machine) -> int:
+def _long_line(m: Machine):
     s = m.line()
-    return int(s[:-1] if s[-1:] == b"L" else s, 0)
+    try:
+        return _digits(s[:-1] if s[-1:] == b"L" else s, 0)
+    except ValueError:
+        return Unknown()
+
+
+def _float_line(m: Machine):
+    try:
+        return float(m.line())
+    except ValueError:
+        return Unknown()
 
 
 def _string_line(m: Machine) -> str:
@@ -270,7 +293,7 @@ constant(b"M", lambda m: m.number("<H"))
 constant(b"L", _long_line)
 constant(b"\x8a", lambda m: _signed(m.take(m.number("<B"))))
 constant(b"\x8b", lambda m: _signed(m.take(m.number("<i"))))
-constant(b"F", lambda m: float(m.line()))
+constant(b"F", _float_line)
 constant(b"G", lambda m: m.number(">d"))
 constant(b"S", _string_line)
 constant(b"T", lambda m: _old_text(m, "<i"))
@@ -398,11 +421,11 @@ def _load(m: Machine, i: int) -> None:
     m.push(m.memo[i])
 
 
-OPS[b"p"] = lambda m: _save(m, int(m.line()))
+OPS[b"p"] = lambda m: _save(m, _digits(m.line()))
 OPS[b"q"] = lambda m: _save(m, m.number("<B"))
 OPS[b"r"] = lambda m: _save(m, m.number("<I"))
 OPS[b"\x94"] = lambda m: _save(m, len(m.memo))
-OPS[b"g"] = lambda m: _load(m, int(m.line()))
+OPS[b"g"] = lambda m: _load(m, _digits(m.line()))
 OPS[b"h"] = lambda m: _load(m, m.number("<B"))
 OPS[b"j"] = lambda m: _load(m, m.number("<I"))
 
@@ -429,8 +452,8 @@ def _reduce(m: Machine) -> None:
 def _inst(m: Machine) -> None:
     module = m.line().decode("ascii")
     name = m.line().decode("ascii")
-    args = tuple(m.to_mark())
-    m.push(m.call(m.find(module, name), args))
+    func = m.find(module, name)  # imported even if the arguments turn out to be missing
+    m.push(m.call(func, tuple(m.to_mark())))
 
 
 @op(b"o")

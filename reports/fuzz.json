@@ -1,0 +1,10 @@
+{
+  "programs": 400000,
+  "missed": 0,
+  "flagged for bad frames": 40721,
+  "finished in Python": 67958,
+  "imports or calls something": 177070,
+  "does so and then breaks": 114144,
+  "not given to Python (memory)": 3697,
+  "seconds": 4.0
+}
