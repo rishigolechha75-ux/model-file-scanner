@@ -22,10 +22,11 @@ try:
 except ImportError:  # pragma: no cover
     IMPORT_MAPPING, NAME_MAPPING = {}, {}
 
-from .values import Call, Dict, Global, Set, Unknown
+from .values import Blob, Call, Dict, Global, Set, Unknown
 
 MAX_OPS = 50_000_000
 MAX_ITEM = 1 << 31
+SKIP_OVER = 1 << 20
 
 
 class Broken(Exception):
@@ -89,6 +90,16 @@ class Machine:
         if len(data) != n:
             raise Broken("the file ends in the middle of an instruction")
         return data
+
+    def data(self, n: int):
+        """Bytes for the program to keep. Long ones are weights, and are skipped."""
+        if n <= SKIP_OVER:
+            return self.take(n)
+        end = self.f.tell() + n
+        self.f.seek(end - 1)
+        if len(self.f.read(1)) != 1:  # also stops a length bigger than the file
+            raise Broken("the file ends in the middle of an instruction")
+        return Blob(n)
 
     def line(self) -> bytes:
         data = self.f.readline(1 << 24)
@@ -279,6 +290,11 @@ def _old_text(m: Machine, fmt: str) -> str:
     return m.take(m.number(fmt)).decode("utf-8", "replace")
 
 
+def _bytearray(m: Machine):
+    data = m.data(m.number("<Q"))
+    return data if isinstance(data, Blob) else bytearray(data)
+
+
 def _signed(data: bytes) -> int:
     return int.from_bytes(data, "little", signed=True)
 
@@ -298,10 +314,10 @@ constant(b"G", lambda m: m.number(">d"))
 constant(b"S", _string_line)
 constant(b"T", lambda m: _old_text(m, "<i"))
 constant(b"U", lambda m: _old_text(m, "<B"))
-constant(b"B", lambda m: m.take(m.number("<I")))
+constant(b"B", lambda m: m.data(m.number("<I")))
 constant(b"C", lambda m: m.take(m.number("<B")))
-constant(b"\x8e", lambda m: m.take(m.number("<Q")))
-constant(b"\x96", lambda m: bytearray(m.take(m.number("<Q"))))
+constant(b"\x8e", lambda m: m.data(m.number("<Q")))
+constant(b"\x96", lambda m: _bytearray(m))
 constant(b"\x97", lambda m: Unknown())  # out-of-band buffer
 constant(b"V", lambda m: decode(m.line(), "raw-unicode-escape"))
 constant(b"X", lambda m: _text(m, "<I"))

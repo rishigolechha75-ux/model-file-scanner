@@ -47,6 +47,16 @@ class Set:
     frozen: bool = False
 
 
+@dataclass(frozen=True)
+class Blob:
+    """A long run of bytes that was skipped rather than read."""
+
+    size: int
+
+    def __repr__(self) -> str:
+        return f"<{self.size:,} bytes>"
+
+
 class Unknown:
     """A value that cannot be known without running the file."""
 

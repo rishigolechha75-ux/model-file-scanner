@@ -1,0 +1,7 @@
+numpy==2.5.5
+joblib==1.6.0
+scikit-learn==1.10.0
+safetensors==0.8.0
+torch==2.16.0
+pytest==9.2.0
+ruff==0.17.8

@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e .
+      - run: ruff check .
+      - run: pytest -q
+      - name: Random programs with new seeds
+        run: python -m bench.fuzz --count 100000 --start 20000000 --workers 2
+      - name: Load every attack file and scan them all
+        run: |
+          python -m bench.attacks
+          if mfs scan data/attacks; then exit 1; else test $? = 2; fi
+  no-dependencies:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install .
+      - run: |
+          python -c "import pickle; pickle.dump({'a': [1, 2.5]}, open('ok.pkl', 'wb'))"
+          mfs scan ok.pkl
+          mfs scan hf://openai-community/gpt2/pytorch_model.bin

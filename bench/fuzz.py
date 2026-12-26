@@ -125,6 +125,9 @@ class Screen(Machine):
         self.memo = Memo()
         self.largest = 0
 
+    def data(self, n: int):
+        return self.take(n)
+
     def take(self, n: int) -> bytes:
         self.largest = max(self.largest, n if n >= 0 else TOO_BIG + 1)
         return super().take(n)
@@ -181,12 +184,13 @@ def check(data: bytes) -> str | None:
     return None
 
 
-def shard(args) -> dict:
+def shard(args, watch_memory: bool = True) -> dict:
     start, count = args
     stats = collections.Counter()
     problems = []
     for seed in range(start, start + count):
-        check_memory()
+        if watch_memory:
+            check_memory()
         data = program(random.Random(seed))
         if run(data).crosses_frame:
             stats["flagged for bad frames"] += 1  # what Python does next is unpredictable

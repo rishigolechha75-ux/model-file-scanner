@@ -175,7 +175,7 @@ def item_size(dtype) -> int | None:
         if not (isinstance(state, tuple) and len(state) > 5 and isinstance(state[5], int)):
             return None
         fields = state[4]
-        if fields is not None and "'O'" in repr(_dtype_codes(fields)):
+        if fields is not None and any(c.lstrip("|").startswith("O") for c in _dtype_codes(fields)):
             return 0
         return state[5] or None
     if letter == "U":
@@ -190,7 +190,7 @@ def _dtype_codes(fields) -> list[str]:
     out = []
     for _, v in getattr(fields, "pairs", []):
         if isinstance(v, tuple) and v and isinstance(v[0], Call) and v[0].args:
-            out.append(v[0].args[0])
+            out.append(str(v[0].args[0]))
             state = v[0].state
             if isinstance(state, tuple) and len(state) > 4 and state[4] is not None:
                 out += _dtype_codes(state[4])
@@ -379,13 +379,13 @@ def scan_zip(report: Report, f, where: str, depth: int) -> None:
                        "unpacking it could overwrite files")  # fmt: skip
         if e.name.endswith("/"):
             continue
+        if re.search(r"(^|/)data/\d+$", e.name) and report.kind == "PyTorch":
+            continue  # raw tensor bytes; PyTorch never unpickles these
         try:
             _, local = entry_start(f, e)
             if local != e.name:
                 report.add(DANGER, label, f"also calls itself {local!r}",
                            "different programs would read different things")  # fmt: skip
-            if re.search(r"(^|/)data/\d+$", e.name) and report.kind == "PyTorch":
-                continue  # raw tensor bytes; PyTorch never unpickles these
             with open_entry(f, e) as part:
                 if report.kind == "Keras" and e.name == "config.json":
                     scan_keras_config(report, part.read(MAX_PART), label)

@@ -23,7 +23,7 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
-exclude = [".venv", ".venv-others"]
+exclude = [".venv", ".venv-others", ".venv-fickling"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

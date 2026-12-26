@@ -1,0 +1,1643 @@
+{
+ "organisations": 22,
+ "files": 222,
+ "could_not_fetch": [
+  {
+   "file": "hf://scikit-learn/sklearn-transformers/pipeline.pkl",
+   "failed": "it is taking too long"
+  },
+  {
+   "file": "hf://scikit-learn/skorch-text-classification/model.pkl",
+   "failed": "it is taking too long"
+  },
+  {
+   "file": "hf://scikit-learn/transformers-imdb/pipeline.pkl",
+   "failed": "it is taking too long"
+  },
+  {
+   "file": "hf://stabilityai/stable-audio-3-optimized/MLX/dit_medium-base_f16.npz",
+   "failed": "it is taking too long"
+  }
+ ],
+ "verdicts": {
+  "safe": 216,
+  "unknown": 6
+ },
+ "kinds": {
+  "PyTorch (old format)": 64,
+  "PyTorch": 150,
+  "pickle": 6,
+  "unknown": 2
+ },
+ "total_size_gb": 494.0,
+ "total_read_mb": 34.3,
+ "median_read_kb": 152,
+ "median_seconds": 1.45,
+ "not_safe": [
+  {
+   "file": "hf://scikit-learn/Fish-Weight/example.pkl",
+   "verdict": "unknown",
+   "why": [
+    "sklearn.compose._column_transformer.make_column_selector()"
+   ]
+  },
+  {
+   "file": "hf://scikit-learn/xgboost-example/model.pkl",
+   "verdict": "unknown",
+   "why": [
+    "xgboost.core.Booster()",
+    "xgboost.sklearn.XGBRegressor()"
+   ]
+  },
+  {
+   "file": "hf://openai/gpt-oss-20b/metal/model.bin",
+   "verdict": "unknown",
+   "why": [
+    "a kind of file this tool does not know"
+   ]
+  },
+  {
+   "file": "hf://openai/gpt-oss-120b/metal/model.bin",
+   "verdict": "unknown",
+   "why": [
+    "a kind of file this tool does not know"
+   ]
+  },
+  {
+   "file": "hf://pyannote/wespeaker-voxceleb-resnet34-LM/pytorch_model.bin",
+   "verdict": "unknown",
+   "why": [
+    "pyannote.audio.core.task.Problem(3)",
+    "pyannote.audio.core.task.Resolution(2)",
+    "pyannote.audio.core.task.Specifications()",
+    "torch.torch_version.TorchVersion('2.0.1')"
+   ]
+  },
+  {
+   "file": "hf://pyannote/ci-segmentation/pytorch_model.bin",
+   "verdict": "unknown",
+   "why": [
+    "pyannote.audio.core.task.Problem(1)",
+    "pyannote.audio.core.task.Resolution(1)",
+    "pyannote.audio.core.task.Specifications()",
+    "torch.torch_version.TorchVersion('2.1.2+cu121')"
+   ]
+  }
+ ],
+ "scanned": [
+  {
+   "file": "hf://openai-community/gpt2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 548118077,
+   "read": 65536
+  },
+  {
+   "file": "hf://openai-community/gpt2-large/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 3247202234,
+   "read": 131072
+  },
+  {
+   "file": "hf://openai-community/gpt2-medium/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1520013706,
+   "read": 65536
+  },
+  {
+   "file": "hf://openai-community/roberta-base-openai-detector/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 501000585,
+   "read": 65536
+  },
+  {
+   "file": "hf://openai-community/gpt2-xl/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 6431878936,
+   "read": 131072
+  },
+  {
+   "file": "hf://openai-community/openai-gpt/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 478750579,
+   "read": 65536
+  },
+  {
+   "file": "hf://openai-community/roberta-large-openai-detector/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1425743305,
+   "read": 131072
+  },
+  {
+   "file": "hf://google/vit-base-patch16-224/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 346351599,
+   "read": 190447
+  },
+  {
+   "file": "hf://google/vit-base-patch16-224-in21k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 345636463,
+   "read": 196207
+  },
+  {
+   "file": "hf://google/owlv2-base-patch16-ensemble/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 620006741,
+   "read": 167253
+  },
+  {
+   "file": "hf://google/flan-t5-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 990402637,
+   "read": 153677
+  },
+  {
+   "file": "hf://google/siglip-base-patch16-224/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 812762989,
+   "read": 182125
+  },
+  {
+   "file": "hf://google/mt5-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 4918584617,
+   "read": 304425
+  },
+  {
+   "file": "hf://google/fnet-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 333994783,
+   "read": 154399
+  },
+  {
+   "file": "hf://google/flan-t5-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 3132781861,
+   "read": 226597
+  },
+  {
+   "file": "hf://google/bert_uncased_L-2_H-128_A-2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 17743809,
+   "read": 65536
+  },
+  {
+   "file": "hf://google/electra-large-discriminator/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1344867008,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-bert/bert-base-uncased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 440473133,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-base-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 435779157,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-base-multilingual-uncased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 672271273,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-base-multilingual-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 714314041,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-large-uncased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1344997306,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-bert/bert-base-german-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 438869143,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-base-chinese/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 411577189,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-large-cased-whole-word-masking-finetuned-squad/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1334424802,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-bert/bert-large-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1338740706,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-bert/bert-large-uncased-whole-word-masking-finetuned-squad/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1340675298,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-bert/bert-base-german-dbmdz-uncased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 442256365,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-bert/bert-large-uncased-whole-word-masking/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1345000548,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-t5/t5-small/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 242065649,
+   "read": 65536
+  },
+  {
+   "file": "hf://google-t5/t5-base/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 891691430,
+   "read": 131072
+  },
+  {
+   "file": "hf://google-t5/t5-large/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 2950825948,
+   "read": 196608
+  },
+  {
+   "file": "hf://google-t5/t5-3b/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 11406547936,
+   "read": 196608
+  },
+  {
+   "file": "hf://google-t5/t5-11b/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 45229452544,
+   "read": 196608
+  },
+  {
+   "file": "hf://facebook/contriever/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438007537,
+   "read": 161521
+  },
+  {
+   "file": "hf://facebook/opt-125m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 250540281,
+   "read": 192761
+  },
+  {
+   "file": "hf://facebook/wav2vec2-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 380267417,
+   "read": 158617
+  },
+  {
+   "file": "hf://facebook/dinov2-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 346392713,
+   "read": 166025
+  },
+  {
+   "file": "hf://facebook/dinov2-small/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 88297097,
+   "read": 151177
+  },
+  {
+   "file": "hf://facebook/musicgen-medium/compression_state_dict.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 236001935,
+   "read": 137871
+  },
+  {
+   "file": "hf://facebook/bart-large-mnli/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1629486723,
+   "read": 131072
+  },
+  {
+   "file": "hf://facebook/wav2vec2-base-960h/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 377667514,
+   "read": 180154
+  },
+  {
+   "file": "hf://facebook/bart-large-cnn/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1625270765,
+   "read": 131072
+  },
+  {
+   "file": "hf://facebook/wav2vec2-xlsr-53-espeak-cv-ft/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1263535127,
+   "read": 197655
+  },
+  {
+   "file": "hf://facebook/wav2vec2-lv-60-espeak-cv-ft/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1263535127,
+   "read": 197655
+  },
+  {
+   "file": "hf://facebook/dino-vitb16/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 343268597,
+   "read": 187637
+  },
+  {
+   "file": "hf://FacebookAI/roberta-base/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 501200538,
+   "read": 65536
+  },
+  {
+   "file": "hf://FacebookAI/xlm-roberta-base/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1115590446,
+   "read": 65536
+  },
+  {
+   "file": "hf://FacebookAI/xlm-roberta-large/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 2244861551,
+   "read": 131072
+  },
+  {
+   "file": "hf://FacebookAI/roberta-large/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1425941629,
+   "read": 131072
+  },
+  {
+   "file": "hf://FacebookAI/roberta-large-mnli/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1425744429,
+   "read": 131072
+  },
+  {
+   "file": "hf://FacebookAI/xlm-roberta-large-finetuned-conll03-english/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 2239692364,
+   "read": 131072
+  },
+  {
+   "file": "hf://FacebookAI/xlm-roberta-large-finetuned-conll03-german/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 2239696654,
+   "read": 131072
+  },
+  {
+   "file": "hf://FacebookAI/xlm-mlm-en-2048/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 2668507970,
+   "read": 65536
+  },
+  {
+   "file": "hf://FacebookAI/xlm-mlm-ende-1024/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 834712214,
+   "read": 65536
+  },
+  {
+   "file": "hf://FacebookAI/xlm-clm-ende-1024/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 834712214,
+   "read": 65536
+  },
+  {
+   "file": "hf://FacebookAI/xlm-mlm-100-1280/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1143436263,
+   "read": 65536
+  },
+  {
+   "file": "hf://FacebookAI/xlm-roberta-large-finetuned-conll02-dutch/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 2239696720,
+   "read": 131072
+  },
+  {
+   "file": "hf://microsoft/Florence-2-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 464421827,
+   "read": 230339
+  },
+  {
+   "file": "hf://microsoft/mdeberta-v3-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1332809049,
+   "read": 134489
+  },
+  {
+   "file": "hf://microsoft/wavlm-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1261990257,
+   "read": 225649
+  },
+  {
+   "file": "hf://microsoft/deberta-v3-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 371146213,
+   "read": 146917
+  },
+  {
+   "file": "hf://microsoft/table-transformer-structure-recognition/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 115509981,
+   "read": 166621
+  },
+  {
+   "file": "hf://microsoft/wavlm-base-plus-sv/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 404547053,
+   "read": 189933
+  },
+  {
+   "file": "hf://microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 440474434,
+   "read": 65536
+  },
+  {
+   "file": "hf://microsoft/layoutlmv3-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 501380823,
+   "read": 161495
+  },
+  {
+   "file": "hf://microsoft/wavlm-base-plus/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 377617425,
+   "read": 195601
+  },
+  {
+   "file": "hf://microsoft/deberta-v3-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 873673253,
+   "read": 143909
+  },
+  {
+   "file": "hf://microsoft/table-transformer-detection/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 115393245,
+   "read": 180957
+  },
+  {
+   "file": "hf://microsoft/swinv2-tiny-patch4-window16-256/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 113469463,
+   "read": 157719
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-uncased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 267967963,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-uncased-finetuned-sst-2-english/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 267844284,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilgpt2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 352833716,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilroberta-base/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 331070498,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-multilingual-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 541808922,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 263273408,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-cased-distilled-squad/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 260793700,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-german-cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 269752043,
+   "read": 65536
+  },
+  {
+   "file": "hf://distilbert/distilbert-base-uncased-distilled-squad/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 265481570,
+   "read": 65536
+  },
+  {
+   "file": "hf://sentence-transformers/all-MiniLM-L6-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 90888945,
+   "read": 187121
+  },
+  {
+   "file": "hf://sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 470693617,
+   "read": 145137
+  },
+  {
+   "file": "hf://sentence-transformers/all-mpnet-base-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438011953,
+   "read": 165937
+  },
+  {
+   "file": "hf://sentence-transformers/paraphrase-multilingual-mpnet-base-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1112253233,
+   "read": 172849
+  },
+  {
+   "file": "hf://sentence-transformers/all-MiniLM-L12-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 133506609,
+   "read": 140849
+  },
+  {
+   "file": "hf://sentence-transformers/paraphrase-MiniLM-L3-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 69583549,
+   "read": 180925
+  },
+  {
+   "file": "hf://sentence-transformers/paraphrase-mpnet-base-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438022897,
+   "read": 176881
+  },
+  {
+   "file": "hf://sentence-transformers/distiluse-base-multilingual-cased-v1/2_Dense/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1575975,
+   "read": 134183
+  },
+  {
+   "file": "hf://sentence-transformers/paraphrase-MiniLM-L6-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 90895153,
+   "read": 193329
+  },
+  {
+   "file": "hf://sentence-transformers/multi-qa-mpnet-base-dot-v1/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438011953,
+   "read": 165937
+  },
+  {
+   "file": "hf://sentence-transformers/LaBSE/2_Dense/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2363431,
+   "read": 135207
+  },
+  {
+   "file": "hf://sentence-transformers/multi-qa-MiniLM-L6-cos-v1/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 90888945,
+   "read": 187121
+  },
+  {
+   "file": "hf://scikit-learn/skops-blog-example/example.pkl",
+   "kind": "pickle",
+   "verdict": "safe",
+   "size": 4268,
+   "read": 4268
+  },
+  {
+   "file": "hf://scikit-learn/tabular-playground/model.pkl",
+   "kind": "pickle",
+   "verdict": "safe",
+   "size": 6824,
+   "read": 6824
+  },
+  {
+   "file": "hf://scikit-learn/Fish-Weight/example.pkl",
+   "kind": "pickle",
+   "verdict": "unknown",
+   "size": 117910,
+   "read": 117910
+  },
+  {
+   "file": "hf://scikit-learn/cancer-prediction-trees/model.pkl",
+   "kind": "pickle",
+   "verdict": "safe",
+   "size": 3887,
+   "read": 3887
+  },
+  {
+   "file": "hf://scikit-learn/blog-example/model.pkl",
+   "kind": "pickle",
+   "verdict": "safe",
+   "size": 3374,
+   "read": 3374
+  },
+  {
+   "file": "hf://scikit-learn/xgboost-example/model.pkl",
+   "kind": "pickle",
+   "verdict": "unknown",
+   "size": 186871,
+   "read": 186871
+  },
+  {
+   "file": "hf://albert/albert-base-v2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 47376696,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-base-v1/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 47376396,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-xxlarge-v2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 892728632,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-large-v2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 71509304,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-xlarge-v2/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 236197176,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-xxlarge-v1/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 892728632,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-large-v1/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 71509304,
+   "read": 65536
+  },
+  {
+   "file": "hf://albert/albert-xlarge-v1/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 236197176,
+   "read": 65536
+  },
+  {
+   "file": "hf://EleutherAI/pythia-14m/mp_rank_00_model_states.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 196982066,
+   "read": 177458
+  },
+  {
+   "file": "hf://EleutherAI/pythia-70m-deduped/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 166049099,
+   "read": 177483
+  },
+  {
+   "file": "hf://EleutherAI/pythia-70m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 166049099,
+   "read": 177483
+  },
+  {
+   "file": "hf://EleutherAI/pythia-160m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 375036845,
+   "read": 170925
+  },
+  {
+   "file": "hf://EleutherAI/gpt-neox-20b/pytorch_model-00001-of-00046.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 925994625,
+   "read": 167553
+  },
+  {
+   "file": "hf://EleutherAI/pythia-160m-deduped/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 375036845,
+   "read": 170925
+  },
+  {
+   "file": "hf://EleutherAI/pythia-410m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 911449213,
+   "read": 171133
+  },
+  {
+   "file": "hf://EleutherAI/gpt-j-6b/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 24207819307,
+   "read": 131627
+  },
+  {
+   "file": "hf://EleutherAI/pythia-1.4b/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2930076797,
+   "read": 158845
+  },
+  {
+   "file": "hf://EleutherAI/gpt-neo-125m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 526017373,
+   "read": 156509
+  },
+  {
+   "file": "hf://EleutherAI/pythia-1b/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2090751965,
+   "read": 153565
+  },
+  {
+   "file": "hf://EleutherAI/pythia-410m-deduped/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 911449213,
+   "read": 171133
+  },
+  {
+   "file": "hf://bigscience/bloomz-560m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1118530423,
+   "read": 158583
+  },
+  {
+   "file": "hf://bigscience/bloom-560m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1118531895,
+   "read": 160055
+  },
+  {
+   "file": "hf://bigscience/T0pp/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 44541580809,
+   "read": 300553
+  },
+  {
+   "file": "hf://bigscience/bloomz-1b7/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 3444919159,
+   "read": 150391
+  },
+  {
+   "file": "hf://bigscience/bloomz-7b1/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 14138162687,
+   "read": 146943
+  },
+  {
+   "file": "hf://bigscience/bloom/pytorch_model_00001-of-00072.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 7193290147,
+   "read": 189859
+  },
+  {
+   "file": "hf://bigscience/bigscience-small-testing/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 32322126,
+   "read": 143950
+  },
+  {
+   "file": "hf://bigscience/bloom-3b/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 6005243331,
+   "read": 179651
+  },
+  {
+   "file": "hf://bigscience/bloomz-3b/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 6005243331,
+   "read": 179651
+  },
+  {
+   "file": "hf://bigscience/bloom-1b1/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2130731319,
+   "read": 155959
+  },
+  {
+   "file": "hf://bigscience/bloom-1b7/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 3444919671,
+   "read": 150903
+  },
+  {
+   "file": "hf://bigscience/mt0-small/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1200768069,
+   "read": 148549
+  },
+  {
+   "file": "hf://Salesforce/blip-image-captioning-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 989820849,
+   "read": 227249
+  },
+  {
+   "file": "hf://Salesforce/blip-vqa-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1538966629,
+   "read": 246885
+  },
+  {
+   "file": "hf://Salesforce/blip-image-captioning-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1879143921,
+   "read": 226801
+  },
+  {
+   "file": "hf://Salesforce/blip2-opt-2.7b/pytorch_model-00001-of-00002.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 9996239804,
+   "read": 295868
+  },
+  {
+   "file": "hf://Salesforce/codegen2-16B_P/pytorch_model-00001-of-00007.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 9735829915,
+   "read": 194971
+  },
+  {
+   "file": "hf://Salesforce/blip-itm-base-coco/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 895139697,
+   "read": 245617
+  },
+  {
+   "file": "hf://Salesforce/codegen-350M-mono/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 797367631,
+   "read": 187727
+  },
+  {
+   "file": "hf://Salesforce/ctrl/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 6552025106,
+   "read": 196608
+  },
+  {
+   "file": "hf://Salesforce/blip2-flan-t5-xl/pytorch_model-00001-of-00002.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 9441403325,
+   "read": 287165
+  },
+  {
+   "file": "hf://Salesforce/codet5-small/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 242026427,
+   "read": 133051
+  },
+  {
+   "file": "hf://Salesforce/blip2-opt-6.7b/pytorch_model-00001-of-00004.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 9799266532,
+   "read": 258276
+  },
+  {
+   "file": "hf://Salesforce/codet5-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 891641279,
+   "read": 155071
+  },
+  {
+   "file": "hf://allenai/specter2_base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 439740465,
+   "read": 190513
+  },
+  {
+   "file": "hf://allenai/longformer-base-4096/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 597257159,
+   "read": 65536
+  },
+  {
+   "file": "hf://allenai/scibert_scivocab_uncased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 442221694,
+   "read": 65536
+  },
+  {
+   "file": "hf://allenai/Olmo-3-7B-Think-DPO/pytorch_model-00001-of-00003.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 4970011167,
+   "read": 154143
+  },
+  {
+   "file": "hf://allenai/longformer-large-4096/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 1742910431,
+   "read": 131072
+  },
+  {
+   "file": "hf://allenai/biomed_roberta_base/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 655615582,
+   "read": 65536
+  },
+  {
+   "file": "hf://allenai/OlmoEarth-v1-Base/weights-551c1cc53337c6faaddead88071d7ebd2bd53ec271600fa6f0ee0a518c8b6e11.pth",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 830040971,
+   "read": 224139
+  },
+  {
+   "file": "hf://allenai/scibert_scivocab_cased/pytorch_model.bin",
+   "kind": "PyTorch (old format)",
+   "verdict": "safe",
+   "size": 442301670,
+   "read": 65536
+  },
+  {
+   "file": "hf://allenai/OLMo-2-0425-1B-SFT/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2969891414,
+   "read": 193110
+  },
+  {
+   "file": "hf://allenai/Olmo-3-7B-Instruct-DPO/pytorch_model-00001-of-00003.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 4970011167,
+   "read": 154143
+  },
+  {
+   "file": "hf://allenai/WildDet3D/wilddet3d_alldata_all_prompt_v1.0.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 4733213037,
+   "read": 530797
+  },
+  {
+   "file": "hf://intfloat/multilingual-e5-small/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 470681649,
+   "read": 133169
+  },
+  {
+   "file": "hf://intfloat/multilingual-e5-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2239689649,
+   "read": 193457
+  },
+  {
+   "file": "hf://intfloat/multilingual-e5-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1112242989,
+   "read": 162605
+  },
+  {
+   "file": "hf://intfloat/e5-base-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 437997357,
+   "read": 151341
+  },
+  {
+   "file": "hf://intfloat/e5-small-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 133508397,
+   "read": 142637
+  },
+  {
+   "file": "hf://intfloat/e5-large-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1340698349,
+   "read": 159469
+  },
+  {
+   "file": "hf://intfloat/e5-mistral-7b-instruct/lora/adapter_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 167924621,
+   "read": 152461
+  },
+  {
+   "file": "hf://intfloat/e5-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438007537,
+   "read": 161521
+  },
+  {
+   "file": "hf://intfloat/e5-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1340718961,
+   "read": 245617
+  },
+  {
+   "file": "hf://intfloat/e5-small/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 133518577,
+   "read": 152817
+  },
+  {
+   "file": "hf://intfloat/e5-base-unsupervised/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438007537,
+   "read": 161521
+  },
+  {
+   "file": "hf://intfloat/e5-small-unsupervised/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 133518577,
+   "read": 152817
+  },
+  {
+   "file": "hf://BAAI/bge-small-en-v1.5/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 133508397,
+   "read": 142637
+  },
+  {
+   "file": "hf://BAAI/bge-m3/colbert_linear.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2100674,
+   "read": 134594
+  },
+  {
+   "file": "hf://BAAI/bge-large-en-v1.5/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1340698349,
+   "read": 159469
+  },
+  {
+   "file": "hf://BAAI/bge-base-en-v1.5/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 437997357,
+   "read": 151341
+  },
+  {
+   "file": "hf://BAAI/bge-reranker-large/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2239705845,
+   "read": 144117
+  },
+  {
+   "file": "hf://BAAI/bge-small-zh-v1.5/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 95842633,
+   "read": 160073
+  },
+  {
+   "file": "hf://BAAI/bge-reranker-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1112251061,
+   "read": 170677
+  },
+  {
+   "file": "hf://BAAI/bge-large-zh-v1.5/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1302220525,
+   "read": 151277
+  },
+  {
+   "file": "hf://BAAI/bge-base-zh-v1.5/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 409138989,
+   "read": 194349
+  },
+  {
+   "file": "hf://BAAI/bge-small-en/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 133508397,
+   "read": 142637
+  },
+  {
+   "file": "hf://BAAI/bge-large-en/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1340698349,
+   "read": 159469
+  },
+  {
+   "file": "hf://BAAI/bge-base-en/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 437997357,
+   "read": 151341
+  },
+  {
+   "file": "hf://nvidia/bigvgan_v2_44khz_128band_512x/bigvgan_discriminator_optimizer.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1525718216,
+   "read": 433352
+  },
+  {
+   "file": "hf://nvidia/bigvgan_v2_22khz_80band_256x/bigvgan_discriminator_optimizer.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1445698760,
+   "read": 433352
+  },
+  {
+   "file": "hf://nvidia/Kumo-Tabular/large/classifier.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 854850034,
+   "read": 260594
+  },
+  {
+   "file": "hf://nvidia/segformer-b2-finetuned-ade-512-512/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 110000905,
+   "read": 228105
+  },
+  {
+   "file": "hf://nvidia/llama-nemotron-embed-1b-v2/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 2471647930,
+   "read": 154298
+  },
+  {
+   "file": "hf://nvidia/segformer-b0-finetuned-ade-512-512/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 15092257,
+   "read": 150049
+  },
+  {
+   "file": "hf://nvidia/dragon-multiturn-query-encoder/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438003629,
+   "read": 157613
+  },
+  {
+   "file": "hf://nvidia/dragon-multiturn-context-encoder/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 438003629,
+   "read": 157613
+  },
+  {
+   "file": "hf://nvidia/Nemotron-Mini-4B-Instruct/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 8381129342,
+   "read": 189054
+  },
+  {
+   "file": "hf://nvidia/segformer-b3-finetuned-ade-512-512/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 189607929,
+   "read": 208889
+  },
+  {
+   "file": "hf://openai/clip-vit-base-patch32/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 605247071,
+   "read": 218719
+  },
+  {
+   "file": "hf://openai/whisper-small/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 967092419,
+   "read": 174275
+  },
+  {
+   "file": "hf://openai/whisper-base/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 290453207,
+   "read": 194263
+  },
+  {
+   "file": "hf://openai/gpt-oss-20b/metal/model.bin",
+   "kind": "unknown",
+   "verdict": "unknown",
+   "size": 13750886400,
+   "read": 188416
+  },
+  {
+   "file": "hf://openai/clip-vit-large-patch14/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1710671599,
+   "read": 247535
+  },
+  {
+   "file": "hf://openai/whisper-large-v3/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 3087394553,
+   "read": 321273
+  },
+  {
+   "file": "hf://openai/clip-vit-base-patch16/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 598641023,
+   "read": 231807
+  },
+  {
+   "file": "hf://openai/gpt-oss-120b/metal/model.bin",
+   "kind": "unknown",
+   "verdict": "unknown",
+   "size": 65238253568,
+   "read": 180224
+  },
+  {
+   "file": "hf://openai/whisper-tiny/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 151095027,
+   "read": 165619
+  },
+  {
+   "file": "hf://openai/clip-vit-large-patch14-336/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1711974081,
+   "read": 239297
+  },
+  {
+   "file": "hf://openai/whisper-small.en/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 967089347,
+   "read": 171203
+  },
+  {
+   "file": "hf://openai/whisper-base.en/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 290451159,
+   "read": 192215
+  },
+  {
+   "file": "hf://stabilityai/TripoSR/model.ckpt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1677246742,
+   "read": 246038
+  },
+  {
+   "file": "hf://stabilityai/sd-vae-ft-mse/diffusion_pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 334707217,
+   "read": 145937
+  },
+  {
+   "file": "hf://stabilityai/sdxl-vae/diffusion_pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 334712113,
+   "read": 150833
+  },
+  {
+   "file": "hf://stabilityai/sd-vae-ft-ema/diffusion_pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 334707217,
+   "read": 145937
+  },
+  {
+   "file": "hf://stabilityai/stable-audio-3-medium-base/svd_bases.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 3842356410,
+   "read": 242874
+  },
+  {
+   "file": "hf://stabilityai/stable-diffusion-x4-upscaler/text_encoder/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1361674657,
+   "read": 164257
+  },
+  {
+   "file": "hf://stabilityai/stable-audio-3-small-sfx-base/svd_bases.pt",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 1270378123,
+   "read": 159371
+  },
+  {
+   "file": "hf://stabilityai/stablelm-base-alpha-3b/pytorch_model-00001-of-00002.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 10161140290,
+   "read": 176706
+  },
+  {
+   "file": "hf://stabilityai/stablelm-tuned-alpha-3b/pytorch_model-00001-of-00002.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 10161140290,
+   "read": 176706
+  },
+  {
+   "file": "hf://stabilityai/sd-x2-latent-upscaler/text_encoder/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 492307041,
+   "read": 131681
+  },
+  {
+   "file": "hf://timm/tf_efficientnetv2_s.in21k_ft_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 86711973,
+   "read": 204453
+  },
+  {
+   "file": "hf://timm/efficientnetv2_rw_s.ra2_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 96674637,
+   "read": 205645
+  },
+  {
+   "file": "hf://timm/vit_small_patch14_dinov2.lvd142m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 88287813,
+   "read": 141893
+  },
+  {
+   "file": "hf://timm/resnet18.a1_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 46836469,
+   "read": 174837
+  },
+  {
+   "file": "hf://timm/resnet50.a1_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 102545229,
+   "read": 177997
+  },
+  {
+   "file": "hf://timm/efficientnetv2_rw_m.agc_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 214575909,
+   "read": 273189
+  },
+  {
+   "file": "hf://timm/vit_base_patch14_reg4_dinov2.lvd142m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 346391878,
+   "read": 165190
+  },
+  {
+   "file": "hf://timm/vit_base_patch14_dinov2.lvd142m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 346381893,
+   "read": 155205
+  },
+  {
+   "file": "hf://timm/edgenext_small.usi_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 22425061,
+   "read": 142821
+  },
+  {
+   "file": "hf://timm/repvgg_a0.rvgg_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 36655561,
+   "read": 152009
+  },
+  {
+   "file": "hf://timm/vit_small_patch16_dinov3.lvd1689m/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 86407250,
+   "read": 161874
+  },
+  {
+   "file": "hf://timm/efficientnet_b0.ra_in1k/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "safe",
+   "size": 21441905,
+   "read": 142705
+  },
+  {
+   "file": "hf://pyannote/wespeaker-voxceleb-resnet34-LM/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "unknown",
+   "size": 26645418,
+   "read": 168874
+  },
+  {
+   "file": "hf://pyannote/ci-segmentation/pytorch_model.bin",
+   "kind": "PyTorch",
+   "verdict": "unknown",
+   "size": 207983,
+   "read": 142447
+  }
+ ]
+}

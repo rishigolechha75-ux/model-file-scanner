@@ -1,0 +1,79 @@
+{
+  "versions": {
+    "picklescan": "1.0.5",
+    "modelscan": "0.8.8",
+    "fickling": "0.1.13"
+  },
+  "attack_files": 38,
+  "attack_files_that_really_run_code": 38,
+  "attacks": {
+    "plain": {
+      "picklescan": {
+        "flagged": 11
+      },
+      "modelscan": {
+        "flagged": 11
+      },
+      "fickling": {
+        "flagged": 11
+      },
+      "this": {
+        "flagged": 11
+      }
+    },
+    "indirect": {
+      "picklescan": {
+        "flagged": 10,
+        "suspicious": 2
+      },
+      "modelscan": {
+        "flagged": 7,
+        "passed": 5
+      },
+      "fickling": {
+        "flagged": 12
+      },
+      "this": {
+        "flagged": 12
+      }
+    },
+    "hidden": {
+      "picklescan": {
+        "flagged": 12,
+        "suspicious": 1,
+        "passed": 2
+      },
+      "modelscan": {
+        "flagged": 6,
+        "could not check": 8,
+        "passed": 1
+      },
+      "fickling": {
+        "could not check": 8,
+        "flagged": 7
+      },
+      "this": {
+        "flagged": 15
+      }
+    }
+  },
+  "real_pickles": 219,
+  "real": {
+    "picklescan": {
+      "passed": 209,
+      "suspicious": 10
+    },
+    "modelscan": {
+      "passed": 218,
+      "could not check": 1
+    },
+    "fickling": {
+      "flagged": 217,
+      "could not check": 2
+    },
+    "this": {
+      "passed": 216,
+      "suspicious": 3
+    }
+  }
+}
